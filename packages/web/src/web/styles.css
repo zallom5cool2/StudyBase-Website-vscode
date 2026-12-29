@@ -1,0 +1,259 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --font-display: "Silkscreen", "Courier New", monospace;
+  --font-sans: "Poppins", system-ui, sans-serif;
+
+  --color-deep: #05090d;
+  --color-panel: #0c141c;
+  --color-panel2: #111c26;
+  --color-panel3: #16232f;
+  --color-ice: #8ce8ff;
+  --color-icebright: #cff7ff;
+  --color-icedim: #3c7c93;
+  --color-fg: #e6f3f8;
+  --color-fgmuted: #7e97a5;
+  --color-edge: rgba(140, 232, 255, 0.14);
+  --color-emerald2: #5ce6a8;
+  --color-redstone: #ff6b6b;
+  --color-gold: #ffc663;
+}
+
+:root {
+  --deep: #05090d;
+  --panel: #0c141c;
+  --panel-2: #111c26;
+  --ice: #8ce8ff;
+  --ice-dim: #3c7c93;
+  --fg: #e6f3f8;
+  --fg-muted: #7e97a5;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--deep);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(
+        900px 600px at 15% -10%,
+        rgba(140, 232, 255, 0.09),
+        transparent 60%
+      ),
+      radial-gradient(
+        700px 500px at 100% 0%,
+        rgba(60, 124, 147, 0.12),
+        transparent 60%
+      ),
+      linear-gradient(rgba(140, 232, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(140, 232, 255, 0.035) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      100% 100%,
+      34px 34px,
+      34px 34px;
+    background-attachment: fixed;
+  }
+
+  * {
+    border-color: var(--color-edge);
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font-family: inherit;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.85) sepia(1) saturate(4) hue-rotate(150deg);
+    opacity: 0.7;
+    cursor: pointer;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070c11;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1c2c39;
+    border: 2px solid #070c11;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2a4453;
+  }
+}
+
+@utility pixel {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+/* Minecraft-ish extruded block panel */
+@utility block-panel {
+  background: linear-gradient(180deg, #101c26 0%, #0b131b 100%);
+  border: 1px solid rgba(140, 232, 255, 0.16);
+  border-radius: 3px;
+  box-shadow:
+    inset 1px 1px 0 rgba(207, 247, 255, 0.09),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.55),
+    0 10px 24px -14px rgba(0, 0, 0, 0.9);
+}
+
+@utility block-raised {
+  background: linear-gradient(180deg, #16242f 0%, #101a23 100%);
+  border: 1px solid rgba(140, 232, 255, 0.13);
+  border-radius: 3px;
+  box-shadow:
+    inset 1px 1px 0 rgba(207, 247, 255, 0.08),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.5);
+}
+
+@utility block-inset {
+  background: #080e14;
+  border: 1px solid rgba(0, 0, 0, 0.6);
+  border-radius: 3px;
+  box-shadow:
+    inset 1px 1px 0 rgba(0, 0, 0, 0.7),
+    inset -1px -1px 0 rgba(140, 232, 255, 0.07);
+}
+
+@utility label-micro {
+  font-family: var(--font-display);
+  font-size: 12px;
+  line-height: 1.25;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ice);
+}
+
+@utility ice-glow {
+  text-shadow: 0 0 18px rgba(140, 232, 255, 0.45);
+}
+
+/* animations */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+.bar-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 30%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  animation: shine 2.6s ease-in-out infinite;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.pop {
+  animation: pop 0.28s ease-out both;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+/* N.E.X.U.S. voice circle — only rendered while the assistant is active. */
+@keyframes nexus-ring {
+  0% {
+    transform: scale(0.82);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+@keyframes nexus-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.nexus-ring {
+  animation: nexus-ring 2.4s ease-out infinite;
+}
+
+.nexus-ring-2 {
+  animation-delay: 1.2s;
+}
+
+.nexus-pulse {
+  animation: nexus-pulse 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexus-ring,
+  .nexus-pulse {
+    animation: none;
+  }
+}
